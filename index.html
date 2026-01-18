@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Beautiful Journey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="message-carousel">
+            <div class="message active">
+                <div class="message-title">Message 1</div>
+                I made this just for you…
+            </div>
+            <div class="message">
+                <div class="message-title">Message 2</div>
+                for our beautiful journey together 💕<br><br>
+                These two months with you have felt warm, safe, and incredibly special.
+            </div>
+            <div class="message">
+                <div class="message-title">Message 3</div>
+                You've become my favorite part of every day.<br><br>
+                Every moment with you turns into a memory I want to hold onto forever.
+            </div>
+            <div class="message">
+                <div class="message-title">Message 4</div>
+                And this is only the beginning 💫
+            </div>
+            <div class="message">
+                <div class="message-title">Message 5</div>
+                I promise to care for you, respect you, and love you a little more every single day.
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-btn" onclick="previousMessage()">← Previous</button>
+                <button class="carousel-btn" onclick="nextMessage()">Next →</button>
+            </div>
+            <div class="carousel-counter">
+                <span id="current-message">1</span> / 5
+            </div>
+        </div>
+
+        <div class="divider">✨</div>
+
+        <!-- Image carousel with your 3 photos -->
+        <div class="image-carousel">
+            <div class="carousel-container">
+                <div class="carousel-slide active">
+                    <img src="IMG_4502.jpg" alt="Us 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="IMG_4503.jpg" alt="Us 2">
+                </div>
+                <div class="carousel-slide">
+                    <img src="IMG_4504.jpg" alt="Us 3">
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-btn" onclick="previousImage()">← Previous</button>
+                <button class="carousel-btn" onclick="nextImage()">Next →</button>
+            </div>
+            <div class="carousel-counter">
+                <span id="current-image">1</span> / 3
+            </div>
+        </div>
+
+        <div class="divider">💫</div>
+
+        <div class="footer">
+            Happy 2 Months, Eshuuu ❤️
+        </div>
+    </div>
+
+    <script>
+        let currentMessage = 0;
+        const totalMessages = 5;
+        let currentImage = 0;
+        const totalImages = 3;
+
+        function showMessage(n) {
+            const messages = document.querySelectorAll('.message-carousel .message');
+
+            if (n >= totalMessages) currentMessage = 0;
+            else if (n < 0) currentMessage = totalMessages - 1;
+            else currentMessage = n;
+
+            messages.forEach(m => m.classList.remove('active'));
+            messages[currentMessage].classList.add('active');
+            document.getElementById('current-message').textContent = currentMessage + 1;
+        }
+
+        function nextMessage() { showMessage(currentMessage + 1); }
+        function previousMessage() { showMessage(currentMessage - 1); }
+
+        function showImage(n) {
+            const slides = document.querySelectorAll('.image-carousel .carousel-slide');
+
+            if (n >= totalImages) currentImage = 0;
+            else if (n < 0) currentImage = totalImages - 1;
+            else currentImage = n;
+
+            slides.forEach(s => s.classList.remove('active'));
+            slides[currentImage].classList.add('active');
+            document.getElementById('current-image').textContent = currentImage + 1;
+        }
+
+        function nextImage() { showImage(currentImage + 1); }
+        function previousImage() { showImage(currentImage - 1); }
+
+        showMessage(0);
+        showImage(0);
+    </script>
+</body>
+</html>
